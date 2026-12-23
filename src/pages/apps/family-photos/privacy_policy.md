@@ -35,10 +35,6 @@ The Application does not use cookies, advertising SDKs, analytics SDKs, or pixel
 
 You may request access to, correction of, or deletion of your personal data held by the Service Provider. To exercise these rights, or to withdraw consent where processing is based on consent, contact the Service Provider at <support@kingu.dev>.
 
-## Your California privacy rights (CCPA/CPRA)
-
-If you are a California resident, you have the right to know what personal information is collected, the right to delete personal information, the right to opt out of the sale or sharing of personal information, and the right to non-discrimination for exercising these rights. To exercise your CCPA/CPRA rights, contact the Service Provider at <support@kingu.dev>.
-
 ## Artificial Intelligence
 
 The Application uses Artificial Intelligence (AI) technologies to provide certain features. The following information is sent to Claude, an AI service provided by Anthropic:
@@ -72,11 +68,7 @@ The Application utilizes third-party services that have their own Privacy Policy
 
 ## International Data Transfers
 
-The server is located in Japan. Backups of the original photos and videos are stored in the United States and on disks in Japan, and backups of the database and access logs are stored in Japan. The Service Provider or its third-party service providers may transfer personal data to countries outside your country of residence, including outside the European Economic Area (EEA). Where applicable law requires safeguards for international transfers, the Service Provider will use appropriate mechanisms.
-
-- Standard Contractual Clauses (SCCs) approved by the European Commission
-- Adequacy decisions or other legally recognized transfer mechanisms
-- Your consent, where required and legally permitted
+The server is located in Japan. Backups of the original photos and videos are stored in the United States and on disks in Japan, and backups of the database and access logs are stored in Japan. The Service Provider or its third-party service providers may transfer personal data to countries outside your country of residence. Where applicable law requires safeguards for international transfers, the Service Provider will use appropriate mechanisms.
 
 Data protection laws in other countries may differ from those in your jurisdiction. Where required by law, the Service Provider will apply appropriate safeguards and obtain any consent required for the transfer.
 
