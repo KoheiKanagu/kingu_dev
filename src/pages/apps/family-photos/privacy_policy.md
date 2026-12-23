@@ -33,7 +33,7 @@ The Application does not use cookies, advertising SDKs, analytics SDKs, or pixel
 
 ## Your Rights
 
-You may request access to, correction of, or deletion of your personal data held by the Service Provider. To exercise these rights, or to withdraw consent where processing is based on consent, contact the Service Provider at <support@kingu.dev>.
+You may request access to, correction of, or deletion of your personal data held by the Service Provider. To exercise these rights, contact the Service Provider at <support@kingu.dev>. To withdraw consent, see "Your Consent" below.
 
 ## Artificial Intelligence
 
@@ -82,7 +82,7 @@ The Service Provider may disclose User Provided and Automatically Collected Info
 
 You can stop further collection of information from your mobile device by uninstalling the Application. Uninstalling will stop the Application from collecting data from your device, but it does not automatically delete information that has already been transmitted to the Service Provider or to third parties.
 
-To request deletion of your personal data, to withdraw consent, or to exercise any of your rights, contact the Service Provider at <support@kingu.dev>.
+To request deletion of your personal data, or to exercise any of your rights, contact the Service Provider at <support@kingu.dev>.
 
 ## Data Retention Policy
 
@@ -103,9 +103,9 @@ You may request deletion of your personal data, subject to any legal obligation 
 
 You can delete your account at any time from the account screen in the Application. This deletes your account information, comments, favorites, your own albums, stickers, and device token for push notifications from the server. Photos and videos you uploaded that are visible only to you are moved to the trash and deleted from the server 30 days later, unless another family member also uploaded them. Photos and videos you added to family albums remain as family photos.
 
-You can also request deletion of your personal data, including the photos and videos in family albums and the backups, by contacting the Service Provider at <support@kingu.dev>. The Service Provider will process your request within the timeframes required by applicable law.
+You can also request deletion of your personal data, including the photos and videos in family albums and the backups of the original photos and videos, by contacting the Service Provider at <support@kingu.dev>. The Service Provider will process your request within the timeframes required by applicable law.
 
-Upon verification of your identity, the Service Provider will delete your personal data from its systems, except where retention is required for legal compliance or legitimate business purposes.
+Upon verification of your identity, the Service Provider will delete your personal data from its systems, except where retention is required for legal compliance. Backups of the database and access logs are not deleted individually. They are deleted after the periods described in "Data Retention Policy".
 
 ## Children
 
@@ -133,7 +133,7 @@ This privacy policy is effective as of 2026-12-23
 
 ## Your Consent
 
-Where processing is based on consent, you provide that consent by affirmatively opting in to the relevant feature or action. You may withdraw consent at any time without affecting processing carried out before withdrawal. For AI search and support, you can do so by no longer using these features. Processing based on other lawful bases is carried out as described above.
+Where processing is based on consent, you provide that consent by affirmatively opting in to the relevant feature or action. You may withdraw consent at any time without affecting processing carried out before withdrawal. For AI search and support, no further messages are sent if you stop using these features. The agreement stored on your device remains until you delete your account or the Application, and the agreement screen is not shown again until then. For other consent, contact the Service Provider at <support@kingu.dev>. Processing based on other lawful bases is carried out as described above.
 
 ## Contact Us
 
