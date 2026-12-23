@@ -21,13 +21,13 @@ The Service Provider retains all intellectual property rights in the Application
 
 ## Termination
 
-The Service Provider may suspend your access to the Application or services if you materially breach these Terms. The Service Provider will provide you with written notice of the breach and, where the breach is capable of cure, you will have 14 days from receipt of notice to remedy the breach. If you fail to cure the breach within that period, the Service Provider may terminate your access.
+The Service Provider may suspend or terminate your access to the Application or services if you materially breach these Terms.
 
 The Service Provider may suspend or terminate your access immediately without notice if you violate applicable law, infringe intellectual property rights, or engage in activity that could cause harm to other users or the Service Provider.
 
 Upon termination, your right to use the Application will end and you must delete all copies from your devices.
 
-By accessing and using this Application, you represent that you are legally permitted to use it in your jurisdiction. You must be at least 13 years of age to use the Application. If you are below 13, a parent or legal guardian must review and accept these Terms on your behalf.
+By accessing and using this Application, you represent that you are legally permitted to use it in your jurisdiction. You must be at least 13 years of age to use the Application.
 
 Unauthorized copying, modification of the Application, any part of the Application, or the Service Provider's trademarks is strictly prohibited. Any attempts to extract the source code of the Application, translate the Application into other languages, or create derivative versions are not permitted. All trademarks, copyrights, database rights, and other intellectual property rights related to the Application remain the property of the Service Provider.
 
@@ -54,9 +54,7 @@ Photos and videos you add to a family album are visible to the family members an
 
 If you believe content violates these Terms, infringes your rights, or is unlawful, you may report it to the Service Provider at <support@kingu.dev>. The report should include enough information for the Service Provider to identify the content, evaluate the complaint, and contact you if follow-up is required.
 
-Where the Application provides such features, you may also report content, block other users, or mute notifications directly through the Application's interface. The Service Provider will review in-app reports with the same standards described in these Terms.
-
-The Service Provider may review reported content, request additional information where necessary, remove or restrict access to content, and take action against the responsible account where appropriate. Users affected by moderation decisions may contact the Service Provider at <support@kingu.dev> to request further review. The Service Provider will respond to appeals within a reasonable period and provide the reasons for any upheld moderation decision, subject to applicable law.
+The Service Provider may review reported content, request additional information where necessary, remove or restrict access to content, and take action against the responsible account where appropriate. Users affected by moderation decisions may contact the Service Provider at <support@kingu.dev> to request further review.
 
 By submitting User-Generated Content you grant the Service Provider a non-exclusive, worldwide, royalty-free license to use, reproduce, distribute, prepare derivative works of, display and perform the content to the extent necessary to provide the Application to the family. This license does not grant the Service Provider the right to sell or sublicense your content to third parties independently of the Application. You represent and warrant that you own or control all rights in the content you post and that use of the content does not violate these Terms or applicable law.
 
