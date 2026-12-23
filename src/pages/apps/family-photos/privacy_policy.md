@@ -25,7 +25,7 @@ The Application does not collect the current location of your device. If you use
 
 This information is used to provide the Application to your family, to keep it secure, to fix problems, and to answer your requests.
 
-Your favorites are visible only to you and the Service Provider. Your comments are visible, together with your name, to the family members who can see the photo or video. People who joined with an invitation code cannot see comments. Your print requests are visible, together with your name, to the family members the Service Provider selected for the same delivery destination. Photos and videos you upload are visible only to you and the Service Provider until you add them to a family album. After that, they are visible to the family members and invited people who can see the album. If the Service Provider or another family member has also added the same or a nearly identical photo or video, it may also be visible to that person and to the people who can see the albums it is in. The people who can see a family album can also see each other's names.
+Your favorites are visible only to you and the Service Provider. Your comments are visible, together with your name, to the family members who can see the photo or video. People who joined with an invitation code cannot see comments. Your print requests are visible, together with your name, to the people the Service Provider selected for the same delivery destination who can also see the photo. Photos and videos you upload are visible only to you and the Service Provider until you add them to a family album. After that, they are visible to the family members and invited people who can see the album. If the Service Provider or another family member has also added the same or a nearly identical photo or video, it may also be visible to that person and to the people who can see the albums it is in. The people who can see a family album can also see each other's names.
 
 ## Cookies and tracking technologies
 
@@ -55,11 +55,11 @@ For a better experience while using the Application, the Service Provider may re
 
 ## Third Party Access
 
-The Service Provider does not sell your information. The Service Provider shares your information with third parties only in the ways that are described in this privacy statement or agreed with the family.
+The Service Provider does not sell your information. The Service Provider shares your information with third parties only in the ways that are described in this privacy statement or, for printing the photos you request, agreed with the family.
 
 The Application utilizes third-party services that have their own Privacy Policy about handling data. Below are the third-party service providers used by the Application, what they are used for, and the links to their Privacy Policy:
 
-- [Apple](https://www.apple.com/legal/privacy/): Sign in with Apple, and delivery of push notifications, which contain album names and the number of new photos and videos, the name of the person who wrote a comment, or the number of photos you requested to print and the name of the delivery destination
+- [Apple](https://www.apple.com/legal/privacy/): Sign in with Apple, and delivery of push notifications, which contain album names and the number of new photos and videos, the name of the person who wrote a comment, the number of photos you requested to print and the name of the delivery destination, or the month of a monthly summary
 - [Google (Firebase Authentication)](https://firebase.google.com/support/privacy): management of your sign-in, including your name and email address
 - [Google (Google Cloud)](https://cloud.google.com/terms/cloud-privacy-notice): storage of backups of the original photos and videos, backups of the database, and access logs
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/): relay of the communication between the Application and the server
