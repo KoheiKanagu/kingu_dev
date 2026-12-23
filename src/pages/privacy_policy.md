@@ -5,6 +5,8 @@ title: "Privacy Policy"
 
 # Privacy Policy
 
+If you use the 家族の写真 (Family Photos) app, the [Privacy Policy for 家族の写真](/apps/family-photos/privacy_policy/) applies instead of this page.
+
 kingu.dev built the Apps developed by Kohei Kanagu app as an Open Source app. This SERVICE is provided by kingu.dev at no cost and is intended for use as is.
 
 This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service.
