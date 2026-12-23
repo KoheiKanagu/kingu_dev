@@ -5,7 +5,7 @@ title: "家族の写真 - Terms & Conditions"
 
 # Terms & Conditions
 
-These terms and conditions apply to the 家族の写真 (Family Photos) app for iPhone, together with any related services operated by Kohei Kanagu (collectively, the "Application"). Kohei Kanagu is hereby referred to as the "Service Provider".
+These terms and conditions apply to the 家族の写真 (Family Photos) app for iPhone and Apple Watch, together with any related services operated by Kohei Kanagu (collectively, the "Application"). Kohei Kanagu is hereby referred to as the "Service Provider".
 
 By downloading or using the Application, you agree to these Terms and Conditions. You should read them carefully before using the Application.
 
@@ -50,7 +50,7 @@ The Service Provider reserves the right to:
 - Cooperate with law enforcement if illegal content is reported
 - Moderate, filter, or hide content that violates these Terms, applicable law, or the guidelines set out above
 
-Photos and videos you add to a family album are visible to the family members and invited people who can see the album. Your comments are visible only to you and the Service Provider. Content submitted through the Application is not made public.
+Photos and videos you add to a family album are visible to the family members and invited people who can see the album. Your comments are visible, together with your name, to the family members who can see the photo or video. People who joined with an invitation code cannot see comments. Content submitted through the Application is not made public.
 
 If you believe content violates these Terms, infringes your rights, or is unlawful, you may report it to the Service Provider at <support@kingu.dev>. The report should include enough information for the Service Provider to identify the content, evaluate the complaint, and contact you if follow-up is required.
 

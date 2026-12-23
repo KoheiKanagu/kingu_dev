@@ -5,7 +5,7 @@ title: "家族の写真 - Privacy Policy"
 
 # Privacy Policy
 
-This privacy policy applies to the 家族の写真 (Family Photos) app for iPhone, together with any related services operated by Kohei Kanagu (collectively, the "Application"). Kohei Kanagu is hereby referred to as the "Service Provider".
+This privacy policy applies to the 家族の写真 (Family Photos) app for iPhone and Apple Watch, together with any related services operated by Kohei Kanagu (collectively, the "Application"). Kohei Kanagu is hereby referred to as the "Service Provider".
 
 ## Information Collection and Use
 
@@ -14,7 +14,7 @@ The Application collects information when you use it. This information includes
 - Your name and email address, received through Sign in with Apple or entered by the Service Provider when adding you as a family member
 - The photos and videos you choose to upload, in their original form. The files include their names and metadata such as the date, the camera, and the location where the photo or video was taken
 - The identifiers assigned by the photo library on your device. When you open the upload screen, the identifiers of all photos and videos the Application is allowed to access are sent to the server to check which ones are already uploaded. Only the identifiers of the photos and videos you uploaded are stored
-- Your comments, favorites, albums, and stickers, including comments and likes the Service Provider imported from shared albums in Apple Photos
+- Your comments, favorites, albums, stickers, and print requests, including comments and likes the Service Provider imported from shared albums in Apple Photos
 - The messages you enter in the AI search and support features, as described in "Artificial Intelligence" below, and the number of times you use these features each day
 - When you use the support feature, the language and text size settings of your device and the names of the screens you recently viewed
 - A device token for push notifications, if you allow notifications
@@ -25,7 +25,7 @@ The Application does not collect the current location of your device. If you use
 
 This information is used to provide the Application to your family, to keep it secure, to fix problems, and to answer your requests.
 
-Your comments and favorites are visible only to you and the Service Provider. Photos and videos you upload are visible only to you and the Service Provider until you add them to a family album. After that, they are visible to the family members and invited people who can see the album. If the Service Provider or another family member has also added the same or a nearly identical photo or video, it may also be visible to that person and to the people who can see the albums it is in. The people who can see a family album can also see each other's names.
+Your favorites are visible only to you and the Service Provider. Your comments are visible, together with your name, to the family members who can see the photo or video. People who joined with an invitation code cannot see comments. Your print requests are visible, together with your name, to the people the Service Provider selected for the same delivery destination who can also see the photo. Photos and videos you upload are visible only to you and the Service Provider until you add them to a family album. After that, they are visible to the family members and invited people who can see the album. If the Service Provider or another family member has also added the same or a nearly identical photo or video, it may also be visible to that person and to the people who can see the albums it is in. The people who can see a family album can also see each other's names.
 
 ## Cookies and tracking technologies
 
@@ -55,11 +55,11 @@ For a better experience while using the Application, the Service Provider may re
 
 ## Third Party Access
 
-The Service Provider does not sell your information. The Service Provider shares your information with third parties only in the ways that are described in this privacy statement.
+The Service Provider does not sell your information. The Service Provider shares your information with third parties only in the ways that are described in this privacy statement or, for printing the photos you request, agreed with the family.
 
 The Application utilizes third-party services that have their own Privacy Policy about handling data. Below are the third-party service providers used by the Application, what they are used for, and the links to their Privacy Policy:
 
-- [Apple](https://www.apple.com/legal/privacy/): Sign in with Apple, and delivery of push notifications, which contain album names and the number of new photos and videos
+- [Apple](https://www.apple.com/legal/privacy/): Sign in with Apple, and delivery of push notifications, which contain album names and the number of new photos and videos, the name of the person who wrote a comment, the number of photos you requested to print and the name of the delivery destination, or the month of a monthly summary
 - [Google (Firebase Authentication)](https://firebase.google.com/support/privacy): management of your sign-in, including your name and email address
 - [Google (Google Cloud)](https://cloud.google.com/terms/cloud-privacy-notice): storage of backups of the original photos and videos, backups of the database, and access logs
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/): relay of the communication between the Application and the server
@@ -88,7 +88,7 @@ To request deletion of your personal data, or to exercise any of your rights, co
 
 The Service Provider retains personal data based on its necessity for the stated purposes:
 
-- Account information, comments, favorites, your own albums, stickers, device tokens for push notifications, photo library identifiers, and the number of times you use the AI features: Retained until you delete them or your account
+- Account information, comments, favorites, your own albums, stickers, print requests, device tokens for push notifications, photo library identifiers, and the number of times you use the AI features: Retained until you delete them or your account
 - AI search and support conversations: Stored on your device and not on the server. They are removed from your device when you delete your account or the Application
 - Photos and videos: Retained until they are deleted. Deleted photos and videos are kept in the trash for up to 30 days and then deleted from the server
 - Backups of the original photos and videos: Retained with no fixed period, even after the photos and videos are deleted from the server
@@ -101,7 +101,7 @@ You may request deletion of your personal data, subject to any legal obligation 
 
 ## Data Deletion
 
-You can delete your account at any time from the account screen in the Application. This deletes your account information, comments, favorites, your own albums, stickers, and device token for push notifications from the server. Photos and videos you uploaded that are visible only to you are moved to the trash and deleted from the server 30 days later, unless another family member also uploaded them. Photos and videos you added to family albums remain as family photos.
+You can delete your account at any time from the account screen in the Application. This deletes your account information, comments, favorites, your own albums, stickers, print requests, and device token for push notifications from the server. Photos and videos you uploaded that are visible only to you are moved to the trash and deleted from the server 30 days later, unless another family member also uploaded them. Photos and videos you added to family albums remain as family photos.
 
 You can also request deletion of your personal data, including the photos and videos in family albums and the backups of the original photos and videos, by contacting the Service Provider at <support@kingu.dev>. The Service Provider will process your request within the timeframes required by applicable law.
 
