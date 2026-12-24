@@ -291,16 +291,18 @@ const appAnchor = (app: App) => `app-${app.slug.replaceAll(" ", "-")}`;
                       <a href={appPath(app)}>{app.name}</a>
                     </h4>
                     {app.tagline && <div class="small muted">{app.tagline}</div>}
-                    <div class="badges">
-                      <a href={app.appStoreUrl}>
-                        <img src="/images/app_store.svg" alt="App Store" />
-                      </a>
-                      {app.googlePlayUrl && (
-                        <a href={app.googlePlayUrl}>
-                          <img src="/images/google_play.webp" alt="Google Play" />
+                    {app.appStoreUrl && (
+                      <div class="badges">
+                        <a href={app.appStoreUrl}>
+                          <img src="/images/app_store.svg" alt="App Store" />
                         </a>
-                      )}
-                    </div>
+                        {app.googlePlayUrl && (
+                          <a href={app.googlePlayUrl}>
+                            <img src="/images/google_play.webp" alt="Google Play" />
+                          </a>
+                        )}
+                      </div>
+                    )}
                     {(app.appsForAppleVisionUrl || app.productHunt) && (
                       <div class="badges featured">
                         <FeaturedBadges app={app} />

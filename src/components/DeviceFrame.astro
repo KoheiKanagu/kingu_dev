@@ -1,0 +1,117 @@
+---
+type Props = {
+  device: "iphone" | "duo-closed" | "duo-open" | "watch";
+};
+
+const { device } = Astro.props;
+---
+
+<div class:list={["device", device]}>
+  <div class="body">
+    <div class="screen">
+      <slot />
+      {device === "iphone" && <span class="island" />}
+      {device === "duo-closed" && <span class="camera" />}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* 角の丸みとベゼルの太さを端末の幅に比例させるため、cqw で書く。 */
+  .device {
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .body {
+    position: relative;
+    padding: var(--bezel);
+    border-radius: calc(var(--corner) + var(--bezel));
+    background: var(--device);
+    box-shadow:
+      inset 0 0 0 0.6cqw var(--device-edge),
+      0 8px 24px var(--shadow);
+  }
+
+  .iphone .body {
+    --bezel: 4cqw;
+    --corner: 14cqw;
+  }
+
+  .duo-closed .body {
+    --bezel: 4cqw;
+    --corner: 9cqw;
+  }
+
+  .duo-open .body {
+    --bezel: 2cqw;
+    --corner: 4cqw;
+  }
+
+  .watch .body {
+    --bezel: 6cqw;
+    --corner: 20cqw;
+  }
+
+  .watch .body::after {
+    content: "";
+    position: absolute;
+    top: 26%;
+    right: -3.5cqw;
+    width: 3.5cqw;
+    height: 17%;
+    border-radius: 0 2cqw 2cqw 0;
+    background: var(--device-edge);
+  }
+
+  .screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--corner);
+    background: #000;
+  }
+
+  .iphone .screen {
+    aspect-ratio: 1206 / 2622;
+  }
+
+  .duo-closed .screen {
+    aspect-ratio: 1398 / 2034;
+  }
+
+  .duo-open .screen {
+    aspect-ratio: 2853 / 2007;
+  }
+
+  .watch .screen {
+    aspect-ratio: 416 / 496;
+  }
+
+  .screen > :global(img),
+  .screen > :global(video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .island {
+    position: absolute;
+    top: 1.6%;
+    left: 38.2%;
+    width: 23.6%;
+    height: 4.2%;
+    border-radius: 999px;
+    background: #000;
+  }
+
+  .camera {
+    position: absolute;
+    top: 4.3%;
+    left: 85.7%;
+    width: 8%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #000;
+  }
+</style>
