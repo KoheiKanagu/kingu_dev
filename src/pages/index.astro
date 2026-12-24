@@ -197,7 +197,7 @@ const appAnchor = (app: App) => `app-${app.slug.replaceAll(" ", "-")}`;
             </a>
           ))
         }
-        <span class="caption" data-default={`公開中の個人開発アプリ ${apps.length}本`}>公開中の個人開発アプリ {apps.length}本</span>
+        <span class="caption" data-default={`配信中の個人開発アプリ ${apps.length}本`}>配信中の個人開発アプリ {apps.length}本</span>
       </div>
     </div>
 
@@ -278,7 +278,7 @@ const appAnchor = (app: App) => `app-${app.slug.replaceAll(" ", "-")}`;
             <a href="https://pub.dev/publishers/kingu.dev/packages"><span>パッケージ</span><span class="meta">pub.dev/publishers/kingu.dev</span></a>
           </div>
 
-          <h3 class="sub" id="apps">個人開発のアプリ（公開中のもののみ）</h3>
+          <h3 class="sub" id="apps">個人開発のアプリ（配信中のもののみ）</h3>
           <div class="apps">
             {
               apps.map((app) => (
