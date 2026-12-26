@@ -1,0 +1,937 @@
+---
+import Base from "../../../layouts/Base.astro";
+import DeviceFrame from "../../../components/DeviceFrame.astro";
+import LiveSticker from "../../../components/LiveSticker.astro";
+
+const images = "/images/apps/family-photos";
+
+const adminFeatures = [
+  { title: "SD カードからまとめて取り込む", body: "一眼カメラの RAW と JPEG は、1枚の写真として扱います。取り込み済みのファイルは、名前が違っても中身で見分けます。" },
+  { title: "見せる相手をアルバムごとに決める", body: "祖父母用のアルバムと、親戚にも見せるアルバムを分けられます。" },
+  { title: "写真の重複と向きの間違いを見つける", body: "同じ写真は並べて表示し、残すほうを選べます。向きが間違っている写真は、Mac の中で動く機械学習モデルが見つけます。" },
+  { title: "オリジナルをバックアップする", body: "毎日、別のディスクとクラウドにコピーし、オリジナルと同じ中身かどうかも確かめます。" },
+];
+
+const elderFriendly = [
+  { title: "いつもの iPhone と同じ操作", body: "ボタンを大きくし、画面の動きは iPhone の標準にそろえました。文字の大きさは、本人が iPhone で決めた設定に合わせます。" },
+  { title: "音声入力に対応", body: "写真を探すときも相談するときも、マイクのボタンを押して話せば文字になります。" },
+];
+
+const screens = [
+  { image: "comments", title: "コメント", body: "写真を見ながら、家族のコメントを読んだり、自分も書いたりできます。", alt: "公園の子どもの写真に、おばあちゃんとおじさんのコメントが付いた画面" },
+  { image: "monthly", title: "月ごとのまとめ", body: "先月の写真を場面ごとに分け、AI が短い文を添えます。", alt: "動物園や花の写真を並べた「2026年4月のまとめ」の画面" },
+  { image: "collection", title: "アルバムとメモリー", body: "家族のアルバムのほかに、自分だけのアルバムも作れます。昔の写真は「メモリー」で振り返れます。", alt: "メモリーと月ごとのまとめ、アルバムが並ぶコレクションの画面" },
+];
+
+const otherFeatures = [
+  { term: "写真を集める", body: "祖父母が撮った写真も、アップロードしてバックアップしたり、ほかの家族に共有したりできます。" },
+  { term: "いつでも見られる", body: "アプリを開かなくても、ホーム画面のウィジェットや Apple Watch の文字盤でお気に入りの写真を見られます。" },
+  { term: "いっしょに見る", body: "SharePlay と AirPlay に対応し、FaceTime で話しながら同じ写真を見たり、テレビに大きく映したりできます。" },
+  { term: "通知", body: "新しい写真が入ったときや、コメントが付いたときにお知らせします。" },
+];
+
+const watchScreens = [
+  { image: "watch-recent", alt: "Apple Watch に、新しく届いた子どもの写真を出した画面" },
+  { image: "watch-list", alt: "Apple Watch の、新着・メモリー・お気に入りの一覧" },
+  { image: "watch-slideshow", alt: "Apple Watch で、フラミンゴの写真をスライドショーで見ている画面" },
+];
+
+const stack = [
+  { part: "家族のアプリ", platform: "iPhone、iPhone Duo、Apple Watch", tech: "Swift、SwiftUI、WidgetKit、SharePlay など" },
+  { part: "管理アプリ", platform: "Mac、iPhone、iPad", tech: "Swift、SwiftUI、Core ML など" },
+  { part: "サーバー", platform: "自宅の Mac", tech: "Swift、Vapor、SQLite など" },
+  { part: "AI", platform: "自宅の Mac、クラウド", tech: "写真と動画の分析はローカル LLM、検索や相談の会話などはクラウドの LLM" },
+  { part: "インフラ", platform: "クラウド", tech: "Cloudflare Tunnel、Google Cloud Storage、Terraform、Xcode Cloud など" },
+];
+---
+
+<Base
+  title="家族の写真"
+  description="一眼カメラと iPhone で撮りためた子どもの写真を自宅のサーバーで管理し、祖父母が iPhone で見られるようにしたアプリです。"
+  ogImage="/images/apps/family-photos.webp"
+>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <img class="icon" src="/images/apps/family-photos.webp" alt="" width="96" height="96" />
+        <h1>家族の写真</h1>
+        <p class="lead">
+          一眼カメラと iPhone で撮りためた子どもの写真を、自宅のサーバーで管理し、祖父母が iPhone で見られるようにしたアプリです。
+        </p>
+        <p class="note">
+          家族が使う iPhone のアプリ、管理アプリ、サーバーを個人で開発しました。サーバーは自宅で動かしています。使えるのは招待した家族だけで、一般には配布していません。
+        </p>
+        <p class="muted" lang="en">
+          A private photo app for our family. I built the iPhone app, the admin app and the server, which runs at home.
+        </p>
+      </div>
+      <div class="demo">
+        <DeviceFrame device="iphone">
+          <video
+            src="/videos/family-photos.mp4"
+            poster={`${images}/library.webp`}
+            aria-label="ライブラリ、コメント、印刷のリクエスト、スライドショー、AI に聞く画面を順に操作する動画"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"></video>
+        </DeviceFrame>
+      </div>
+    </section>
+
+    <section>
+      <h2>システム構成</h2>
+      <p class="section-lead">
+        オリジナルのファイルは自宅のサーバーに保存し、写真を分析する AI も自宅で動かしています。写真をクラウドに保存するのは、バックアップのためだけです。家族の iPhone には、縮小した写真と動画を配信します。
+      </p>
+      <div class="diagram">
+        <div class="stage">
+          <h3>撮る</h3>
+          <div class="node">
+            <h4>一眼カメラ</h4>
+            <p>SD カードの RAW と JPEG、動画</p>
+          </div>
+          <div class="node">
+            <h4>iPhone</h4>
+            <p>写真アプリの写真と動画、家族がアップロードした写真と動画</p>
+          </div>
+        </div>
+        <span class="flow">取り込み</span>
+        <div class="stage home">
+          <h3>自宅で管理する</h3>
+          <div class="node">
+            <h4>取り込みと整理</h4>
+            <p>管理アプリで取り込み、アルバムと公開する相手を決める</p>
+          </div>
+          <div class="node">
+            <h4>分析</h4>
+            <p>ローカル LLM で、写真と動画の説明文を作る</p>
+          </div>
+          <div class="node">
+            <h4>保存と配信</h4>
+            <p>サーバーにオリジナルを保存し、縮小版を家族に配信する</p>
+          </div>
+        </div>
+        <span class="flow">配信</span>
+        <div class="stage">
+          <h3>見る</h3>
+          <div class="node">
+            <h4>祖父母と家族</h4>
+            <p>iPhone と Apple Watch のアプリ</p>
+          </div>
+        </div>
+        <div class="outside">
+          <h3>クラウド</h3>
+          <dl>
+            <div>
+              <dt>バックアップ</dt>
+              <dd>Google Cloud Storage に、オリジナルとデータベースを毎日コピーする</dd>
+            </div>
+            <div>
+              <dt>会話と文章の生成</dt>
+              <dd>検索と相談、月ごとのまとめに、クラウドの LLM を使う。送るのは会話や説明文などのテキストで、画像を送るのは辞書に登録するときだけ</dd>
+            </div>
+            <div>
+              <dt>要望と不具合の管理</dt>
+              <dd>相談の内容を AI がまとめ、GitHub の Issue に登録する</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>たまっていく写真を、管理アプリで整理する</h2>
+      <p class="section-lead">
+        子どもの写真は、いくらでも撮りたくなります。一眼カメラでも iPhone でも撮るので、すぐにたくさんたまります。それを1か所で管理して、祖父母にも見てもらいたいと思い、このアプリを作りました。取り込みから公開までは、自分用の管理アプリで行っています。
+      </p>
+      <figure>
+        <picture>
+          <source media="(max-width: 800px)" srcset={`${images}/admin-detail.webp`} width="880" height="1032" />
+          <img
+            class="window"
+            src={`${images}/admin.webp`}
+            alt="Mac の管理アプリ。左にアルバムの一覧、中央に日付ごとの写真、右に選んだ写真の説明文と、カメラやレンズの情報が並ぶ"
+            width="1500"
+            height="1032"
+            loading="lazy"
+          />
+        </picture>
+        <figcaption>Mac の管理アプリ。写真と情報は見本</figcaption>
+      </figure>
+      <ul class="points two">
+        {
+          adminFeatures.map((feature) => (
+            <li>
+              <h3>{feature.title}</h3>
+              <p>{feature.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2>見たい写真を、言葉で探せる</h2>
+      <div class="split">
+        <div class="prose">
+          <p>
+            写真が増えるほど、見たい1枚を探すのは大変になります。大量の写真をスクロールして見つけるのは、手間も時間もかかります。そこで、「動物園で撮った写真を見せて」と聞けば見つかるようにしました。
+          </p>
+          <p>
+            言葉で探せるように、写真と動画の説明文をあらかじめ生成しています。この分析は、自宅の Mac で動くローカル LLM が行います。家族の写真を外部の AI サービスに送らないためです。
+          </p>
+          <p>
+            検索のときは、クラウドの LLM が説明文と撮影日をもとに写真を選びます。写真そのものは送りません。
+          </p>
+        </div>
+        <div class="reading">
+          <img src={`${images}/described-photo.webp`} alt="公園の芝生を歩く子どもの後ろ姿" width="720" height="1080" loading="lazy" />
+          <blockquote>
+            <p>
+              夏の夕方の公園で、1歳くらいの子どもが芝生の上を歩いている。グレーの半袖シャツと柄のズボンを着て、赤い靴を履き、カメラに背を向けている。
+            </p>
+            <footer>生成する説明文の見本</footer>
+          </blockquote>
+        </div>
+        <DeviceFrame device="iphone">
+          <img src={`${images}/ask-ai.webp`} alt="「動物園で撮った写真を見せて」と聞き、フラミンゴやゾウの写真が4件見つかった画面" width="603" height="1311" loading="lazy" />
+        </DeviceFrame>
+      </div>
+      <div class="dictionary">
+        <img src={`${images}/dictionary.webp`} alt="満開の桜の枝に載せた、DJモルカーのフィギュア" width="1200" height="800" loading="lazy" />
+        <div>
+          <h3>LLM が知らない名前は、辞書で教える</h3>
+          <p class="section-lead">
+            子どもが好きなキャラクターの名前を、ローカル LLM が知らないことがあります。そこで、名前と見た目の特徴を登録できる辞書を作りました。子どもと一緒に写ったキャラクターも、名前で認識できることを目指しています。登録した名前は説明文に入るので、「DJモルカーの写真を見せて」と聞いて探せます。
+          </p>
+          <dl class="entry">
+            <div>
+              <dt>辞書に登録する内容の見本</dt>
+              <dd><strong>DJモルカー</strong>: モルカーのバリエーション。紫の体に、スピーカーの付いたヘッドホンを着けたモルカー</dd>
+            </div>
+            <div>
+              <dt>この写真から生成する説明文の見本</dt>
+              <dd>太い茶色の枝の上に、紫色の体に青いタイヤと黒いヘッドホンを装着した<strong>DJモルカー</strong>が、前方を向いてちょこんと乗っている。周囲には淡いピンク色の桜の花がたくさん咲いており、春の風景の中でおもちゃを撮影した場面。</dd>
+            </div>
+          </dl>
+          <p class="small muted">
+            辞書に登録する文章は、クラウドの LLM に下書きさせています。画像を送るのはこのときだけで、送る画像は自分で選びます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>祖父母が迷わず使えるように</h2>
+      <p class="section-lead">
+        簡単に、直感的に使えるように作りました。分からないことは、アプリの中ですぐに相談できます。
+      </p>
+      <div class="support">
+        <DeviceFrame device="iphone">
+          <img src={`${images}/support.webp`} alt="困ったときの画面。「文字を打つのが大変です」という相談に、AI が音声入力の手順を答え、続けて出した要望を開発者に伝えた" width="603" height="1311" loading="lazy" />
+        </DeviceFrame>
+        <div>
+          <h3>困ったら、アプリの中で AI に相談できる</h3>
+          <p class="section-lead">
+            困っていることを文字か声で伝えると、解決のしかたを AI が案内します。たとえば「文字を打つのが大変です」と伝えると、音声入力の手順を順番に教えます。「こうしてほしい」「うまく動かない」という話は AI が聞き取ってまとめ、開発用の GitHub に Issue として登録します。不具合の報告を自分で書かなくても、開発者に伝わります。
+          </p>
+          <ul class="points">
+            {
+              elderFriendly.map((feature) => (
+                <li>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="print">
+      <div>
+        <h2>印刷した写真を、祖父母の家へ</h2>
+        <div class="prose">
+          <p>
+            スマートフォンで見る写真は手軽ですが、手に取ることはできません。印刷した写真を受け取ると、画面で見るのとは違ううれしさがあります。
+          </p>
+          <p>
+            そこで、祖父母が、印刷してほしい写真をアプリからリクエストできるようにしました。気に入った1枚を印刷して届けてほしいときや、行事や旅行のアルバムに入れてほしい写真があるときに使います。
+          </p>
+          <p>
+            写真を開いて送り先の家を選ぶと、リクエストが私に届きます。管理アプリで内容を見て、そこからプリントサービスに発注し、印刷した写真をプレゼントできます。
+          </p>
+        </div>
+      </div>
+      <DeviceFrame device="iphone">
+        <img src={`${images}/print.webp`} alt="おばあちゃんの家に印刷をリクエストした画面" width="603" height="1311" loading="lazy" />
+      </DeviceFrame>
+    </section>
+
+    <section class="stickers">
+      <div>
+        <h2>子どもの写真が、iMessage のステッカーになる</h2>
+        <div class="prose">
+          <p>
+            写真から被写体を切り抜いて、ステッカーにできます。作ったステッカーは、普段の iMessage のやりとりでそのまま送れます。
+          </p>
+          <p>
+            Live Photo からは、静止画だけでなく動くステッカーも作れます。切り抜きは自宅のサーバーで行い、写真を外部に送りません。
+          </p>
+        </div>
+      </div>
+      <figure>
+        <DeviceFrame device="iphone">
+          <img src={`${images}/sticker-create.webp`} alt="階段を登る子どもの Live Photo から、動くステッカーを追加する画面" width="603" height="1311" loading="lazy" />
+          <LiveSticker top="61.71%" left="33.63%" width="32.65%" />
+        </DeviceFrame>
+        <figcaption>写真からステッカーを作る</figcaption>
+      </figure>
+      <figure>
+        <DeviceFrame device="iphone">
+          <img src={`${images}/sticker-message.webp`} alt="メッセージで、階段を登る子どもの動くステッカーを送った画面。下に、作ったステッカーの一覧が並ぶ" width="603" height="1311" loading="lazy" />
+          <LiveSticker top="37.1%" left="70.87%" width="24.37%" />
+          <LiveSticker top="83.3%" left="73.81%" width="17.7%" />
+        </DeviceFrame>
+        <figcaption>メッセージで送る</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>家族のアプリでできること</h2>
+      <ul class="screens">
+        {
+          screens.map((screen) => (
+            <li>
+              <DeviceFrame device="iphone">
+                <img src={`${images}/${screen.image}.webp`} alt={screen.alt} width="603" height="1311" loading="lazy" />
+              </DeviceFrame>
+              <h3>{screen.title}</h3>
+              <p>{screen.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="facts">
+        {
+          otherFeatures.map((feature) => (
+            <div>
+              <dt>{feature.term}</dt>
+              <dd>{feature.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section>
+      <h2>iPhone Duo と Apple Watch をサポート</h2>
+      <div class="duo">
+        <DeviceFrame device="duo-closed">
+          <img src={`${images}/duo-outer.webp`} alt="閉じた iPhone Duo で、月ごとの写真を見ている画面" width="700" height="1018" loading="lazy" />
+        </DeviceFrame>
+        <DeviceFrame device="duo-open">
+          <img src={`${images}/duo-inner.webp`} alt="開いた iPhone Duo で、アルバムの写真を6列に並べた画面" width="1500" height="1055" loading="lazy" />
+        </DeviceFrame>
+      </div>
+      <div class="watches">
+        {
+          watchScreens.map((screen) => (
+            <DeviceFrame device="watch">
+              <img src={`${images}/${screen.image}.webp`} alt={screen.alt} width="416" height="496" loading="lazy" />
+            </DeviceFrame>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>使っている技術</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">プラットフォーム</th>
+            <th scope="col">主な技術</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            stack.map((item) => (
+              <tr>
+                <th scope="row">{item.part}</th>
+                <td>{item.platform}</td>
+                <td>{item.tech}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section class="about">
+      <p>
+        アプリに関するお問い合わせは、アプリの「困ったとき」か<a href="mailto:support@kingu.dev">メール</a>からお願いします。
+      </p>
+      <p class="muted" lang="en">
+        For help, use the support screen in the app or <a href="mailto:support@kingu.dev">email us</a>.
+      </p>
+      <p>
+        <a href="/apps/family-photos/privacy_policy/">Privacy Policy</a>
+        <a href="/apps/family-photos/terms_of_service/">Terms of Service</a>
+      </p>
+      <div class="actions">
+        <a class="btn btn-secondary" href="/">アプリの開発者について / About the app's developer</a>
+        <a class="btn btn-secondary" href="/#apps">その他のアプリ / Other apps</a>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>(".demo video")!;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.autoplay = false;
+    video.pause();
+    video.controls = true;
+  }
+</script>
+
+<style>
+  /* 本文は文節で折り返さずに行の端まで流し、最後の行に1、2文字だけ残るのを避ける。 */
+  p,
+  dd {
+    word-break: normal;
+    text-wrap: pretty;
+  }
+
+  section {
+    padding: 64px 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 64px;
+    align-items: center;
+    padding-right: 64px;
+    border-top: 0;
+  }
+
+  .icon {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin-bottom: 24px;
+    border-radius: 22%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .lead {
+    max-width: 32rem;
+    margin: 16px 0 0;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .intro p:not(.lead) {
+    max-width: 32rem;
+    margin: 16px 0 0;
+  }
+
+  .note {
+    color: var(--text-secondary);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .section-lead {
+    max-width: 44rem;
+    margin: 8px 0 0;
+    color: var(--text-secondary);
+  }
+
+  .diagram {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.4fr) 72px minmax(0, 1fr);
+    align-items: center;
+    margin-top: 32px;
+  }
+
+  .stage {
+    display: grid;
+    gap: 12px;
+  }
+
+  .stage > h3,
+  .outside > h3 {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* 自宅の中と外の境は、このページで唯一アクセントの色を使う線にする。 */
+  .home {
+    padding: 20px;
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+  }
+
+  .home > h3 {
+    color: var(--accent);
+  }
+
+  .node {
+    padding: 16px;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    background: var(--card);
+  }
+
+  .node h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .node p {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .flow {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .flow::after {
+    content: "";
+    width: 40px;
+    height: 8px;
+    background: currentColor;
+    clip-path: polygon(0 3.5px, 33px 3.5px, 33px 0, 100% 4px, 33px 100%, 33px 4.5px, 0 4.5px);
+  }
+
+  .outside {
+    grid-column: 1 / -1;
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px dashed var(--hairline);
+    border-radius: 16px;
+  }
+
+  .outside dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 8px 0 0;
+  }
+
+  .outside dd {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  figure {
+    margin: 32px 0 0;
+  }
+
+  .window {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--hairline);
+  }
+
+  figcaption,
+  blockquote footer {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .points {
+    display: grid;
+    gap: 24px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .points.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 64px;
+  }
+
+  .points p,
+  .screens p {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    margin-top: 24px;
+  }
+
+  .prose p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .prose p + p {
+    margin-top: 16px;
+  }
+
+  .reading img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  blockquote {
+    margin: 16px 0 0;
+  }
+
+  blockquote p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .dictionary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    align-items: center;
+    margin-top: 64px;
+  }
+
+  .dictionary > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .dictionary .small {
+    margin: 16px 0 0;
+  }
+
+  .entry {
+    display: grid;
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 16px;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    background: var(--card);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .entry strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .support {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+    margin-top: 32px;
+    padding-left: 24px;
+  }
+
+  .screens {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 80px;
+    margin: 32px 0 48px;
+    padding: 0 24px;
+    list-style: none;
+  }
+
+  .screens h3 {
+    margin-top: 24px;
+  }
+
+  /* 開いた画面は、閉じた画面と同じ高さで横に広がる。 */
+  .duo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.02fr);
+    gap: 48px;
+    align-items: center;
+    margin-top: 32px;
+  }
+
+  .watches {
+    display: grid;
+    grid-template-columns: repeat(3, 200px);
+    gap: 64px;
+    justify-content: center;
+    margin-top: 64px;
+  }
+
+  .facts {
+    display: grid;
+    margin: 24px 0 0;
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    padding: 16px 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .facts div:first-child {
+    border-top: 0;
+  }
+
+  dt {
+    font-weight: 500;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .print {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 64px;
+    align-items: center;
+    padding-right: 64px;
+  }
+
+  .print .prose,
+  .stickers .prose {
+    max-width: 36rem;
+    margin-top: 16px;
+  }
+
+  .stickers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px 240px;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .stickers figure {
+    margin: 0;
+  }
+
+  .stickers figcaption {
+    text-align: center;
+  }
+
+  table {
+    width: 100%;
+    margin-top: 24px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 16px 24px 16px 0;
+    border-top: 1px solid var(--hairline);
+    color: var(--text-secondary);
+    font-weight: 400;
+    vertical-align: top;
+  }
+
+  thead th {
+    padding-top: 0;
+    border-top: 0;
+    font-size: 13px;
+  }
+
+  tbody th {
+    width: 160px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about {
+    color: var(--text-secondary);
+  }
+
+  .about p {
+    margin: 0 0 8px;
+  }
+
+  .about p a + a {
+    margin-left: 16px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 800px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+      padding: 48px 0 64px;
+    }
+
+    .demo,
+    .print :global(.device),
+    .split :global(.device),
+    .stickers figure,
+    .support :global(.device) {
+      width: 260px;
+      justify-self: center;
+    }
+
+    .diagram {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .flow {
+      grid-auto-flow: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 0;
+    }
+
+    .flow::after {
+      width: 8px;
+      height: 24px;
+      clip-path: polygon(3.5px 0, 4.5px 0, 4.5px 17px, 100% 17px, 4px 100%, 0 17px, 3.5px 17px);
+    }
+
+    .dictionary,
+    .print,
+    .stickers,
+    .outside dl,
+    .points.two,
+    .split,
+    .support {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .outside dl {
+      gap: 16px;
+    }
+
+    .print {
+      gap: 48px;
+      padding-right: 0;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr,
+    tbody th,
+    td {
+      display: block;
+      width: auto;
+    }
+
+    tr {
+      padding: 16px 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    tbody th,
+    td {
+      padding: 0;
+      border-top: 0;
+    }
+
+    .points.two {
+      gap: 24px;
+    }
+
+    .support {
+      gap: 48px;
+      padding-left: 0;
+    }
+
+    .screens {
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: 220px;
+      gap: 32px;
+      margin: 24px -16px 24px;
+      padding: 0 16px 24px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding: 16px;
+    }
+
+    .screens li {
+      scroll-snap-align: start;
+    }
+
+    .duo {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 32px;
+    }
+
+    .duo :global(.duo-closed) {
+      width: 220px;
+    }
+
+    .watches {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .facts div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+  }
+</style>
