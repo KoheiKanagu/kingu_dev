@@ -9,7 +9,7 @@ These terms and conditions apply to the 家族の写真 (Family Photos) app for 
 
 By downloading or using the Application, you agree to these Terms and Conditions. You should read them carefully before using the Application.
 
-The Application is for the family of the Service Provider and people invited by the Service Provider. The Service Provider decides who can use it and which photos and videos each user can see.
+The Application is for the family of the Service Provider and people invited by the Service Provider. The Service Provider decides who can use it and which photos, videos, and audio files each user can see.
 
 ## License to use the Application
 
@@ -50,7 +50,7 @@ The Service Provider reserves the right to:
 - Cooperate with law enforcement if illegal content is reported
 - Moderate, filter, or hide content that violates these Terms, applicable law, or the guidelines set out above
 
-Photos and videos you add to a family album are visible to the family members and invited people who can see the album. Your comments are visible, together with your name, to the family members who can see the photo or video. People who joined with an invitation code cannot see comments. Content submitted through the Application is not made public.
+Photos, videos, and audio files you add to a family album are visible to the family members and invited people who can see the album. Your comments are visible, together with your name, to the family members who can see the photo, video, or audio file. People who joined with an invitation code cannot see comments. Content submitted through the Application is not made public.
 
 If you believe content violates these Terms, infringes your rights, or is unlawful, you may report it to the Service Provider at <support@kingu.dev>. The report should include enough information for the Service Provider to identify the content, evaluate the complaint, and contact you if follow-up is required.
 
@@ -118,7 +118,7 @@ The Service Provider may periodically update their Terms and Conditions. Therefo
 
 Previous versions of these Terms and Conditions will be maintained and made available upon request by contacting the Service Provider at <support@kingu.dev>.
 
-These terms and conditions are effective as of 2026-12-23
+These terms and conditions are effective as of 2026-12-26
 
 ## Contact Us
 
