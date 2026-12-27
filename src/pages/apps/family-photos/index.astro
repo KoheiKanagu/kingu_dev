@@ -25,6 +25,9 @@ const screens = [
 
 const otherFeatures = [
   { term: "写真を集める", body: "祖父母が撮った写真も、アップロードしてバックアップしたり、ほかの家族に共有したりできます。" },
+  { term: "声も残す", body: "ボイスメモなどで録った音声も、アップロードして写真や動画と同じライブラリに並べられます。そのときの子どもの声を、家族で聞けます。" },
+  { term: "連写をまとめる", body: "続けて撮ったほぼ同じ写真は、ライブラリでは1枚にまとまります。開くと、まとめた中から1枚ずつ選んで見られます。" },
+  { term: "動画の場面を写真にする", body: "動画を見たい場面で一時停止すると、その場面を写真として保存できます。" },
   { term: "いつでも見られる", body: "アプリを開かなくても、ホーム画面のウィジェットや Apple Watch の文字盤でお気に入りの写真を見られます。" },
   { term: "いっしょに見る", body: "SharePlay と AirPlay に対応し、FaceTime で話しながら同じ写真を見たり、テレビに大きく映したりできます。" },
   { term: "通知", body: "新しい写真が入ったときや、コメントが付いたときにお知らせします。" },
@@ -94,7 +97,7 @@ const stack = [
           </div>
           <div class="node">
             <h4>iPhone</h4>
-            <p>写真アプリの写真と動画、家族がアップロードした写真と動画</p>
+            <p>写真アプリの写真と動画、家族がアップロードした写真・動画・音声</p>
           </div>
         </div>
         <span class="flow">取り込み</span>
@@ -276,7 +279,7 @@ const stack = [
         <h2>子どもの写真が、iMessage のステッカーになる</h2>
         <div class="prose">
           <p>
-            写真から被写体を切り抜いて、ステッカーにできます。作ったステッカーは、普段の iMessage のやりとりでそのまま送れます。
+            写真から被写体を切り抜いて、ステッカーにできます。作ったステッカーは、普段の iMessage のやりとりでそのまま送れます。お気に入りに入れた写真からは、ステッカーが自動で作られます。
           </p>
           <p>
             Live Photo からは、静止画だけでなく動くステッカーも作れます。切り抜きは自宅のサーバーで行い、写真を外部に送りません。
@@ -286,15 +289,15 @@ const stack = [
       <figure>
         <DeviceFrame device="iphone">
           <img src={`${images}/sticker-create.webp`} alt="階段を登る子どもの Live Photo から、動くステッカーを追加する画面" width="603" height="1311" loading="lazy" />
-          <LiveSticker top="61.71%" left="33.63%" width="32.65%" />
+          <LiveSticker top="61.63%" left="39.3%" width="21.23%" />
         </DeviceFrame>
         <figcaption>写真からステッカーを作る</figcaption>
       </figure>
       <figure>
         <DeviceFrame device="iphone">
           <img src={`${images}/sticker-message.webp`} alt="メッセージで、階段を登る子どもの動くステッカーを送った画面。下に、作ったステッカーの一覧が並ぶ" width="603" height="1311" loading="lazy" />
-          <LiveSticker top="37.1%" left="70.87%" width="24.37%" />
-          <LiveSticker top="83.3%" left="73.81%" width="17.7%" />
+          <LiveSticker top="35.43%" left="79.77%" width="16.17%" />
+          <LiveSticker top="83.52%" left="76.04%" width="11.69%" />
         </DeviceFrame>
         <figcaption>メッセージで送る</figcaption>
       </figure>
@@ -331,7 +334,7 @@ const stack = [
       <h2>iPhone Duo と Apple Watch をサポート</h2>
       <div class="duo">
         <DeviceFrame device="duo-closed">
-          <img src={`${images}/duo-outer.webp`} alt="閉じた iPhone Duo で、月ごとの写真を見ている画面" width="700" height="1018" loading="lazy" />
+          <img src={`${images}/duo-outer.webp`} alt="閉じた iPhone Duo で、撮影日ごとに並んだ写真を見ている画面" width="700" height="1018" loading="lazy" />
         </DeviceFrame>
         <DeviceFrame device="duo-open">
           <img src={`${images}/duo-inner.webp`} alt="開いた iPhone Duo で、アルバムの写真を6列に並べた画面" width="1500" height="1055" loading="lazy" />
