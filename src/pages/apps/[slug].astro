@@ -4,7 +4,7 @@ import FeaturedBadges from "../../components/FeaturedBadges.astro";
 import { apps, appTitle, type App } from "../../data/apps";
 
 export function getStaticPaths() {
-  return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+  return apps.filter((app) => app.appStoreUrl).map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
 
 const { app } = Astro.props as { app: App };

@@ -4,8 +4,9 @@ export type App = {
   tagline?: string;
   icon: string;
   ogImage: string;
-  appStoreId: string;
-  appStoreUrl: string;
+  /** 一般に配布していないアプリには無い。 */
+  appStoreId?: string;
+  appStoreUrl?: string;
   googlePlayUrl?: string;
   appsForAppleVisionUrl?: string;
   productHunt?: { url: string; postId: string; alt: string };
@@ -18,6 +19,13 @@ export const appTitle = (app: App) =>
 export const appPath = (app: App) => `/apps/${encodeURI(app.slug)}/`;
 
 export const apps: App[] = [
+  {
+    slug: "family-photos",
+    name: "家族の写真",
+    tagline: "子どもの写真を、家族と共有",
+    icon: "/images/apps/family-photos.webp",
+    ogImage: "/images/apps/family-photos.webp",
+  },
   {
     slug: "BLOOMS",
     name: "BLOOMS",

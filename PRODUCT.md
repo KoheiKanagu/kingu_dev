@@ -37,7 +37,7 @@ web
 
 ## Evidence on Hand
 
-- 公開中の個人開発アプリ 7 本（`src/data/apps.ts`）と、Apps For Apple Vision・Product Hunt のバッジ
+- 配信中の個人開発アプリ 8 本（`src/data/apps.ts`。家族の写真だけは App Store で限定公開）と、Apps For Apple Vision・Product Hunt のバッジ
 - 受賞歴（2013〜2025 年）、論文、technology-stack の開発事例（2018〜2026 年）
 - 手元に無い実績や評価（導入社数、利用者の声、満足度、取引先のロゴなど）は載せない。足りないときは空けて依頼者に聞く
 

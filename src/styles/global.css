@@ -10,6 +10,8 @@
   --accent: light-dark(#2f6b5f, #6fb3a3);
   --primary-hover: light-dark(#333333, #d4d4d4);
   --shadow: light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.3));
+  --device: light-dark(#1b1b1d, #0a0a0b);
+  --device-edge: light-dark(#55555a, #48484d);
   --font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
