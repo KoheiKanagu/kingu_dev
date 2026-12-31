@@ -20,6 +20,10 @@ colors:
   primary-hover-dark: "#d4d4d4"
   hairline: "rgba(23, 23, 23, 0.08)"
   hairline-dark: "rgba(237, 237, 237, 0.08)"
+  device: "#1b1b1d"
+  device-dark: "#0a0a0b"
+  device-edge: "#55555a"
+  device-edge-dark: "#48484d"
 typography:
   display:
     fontFamily: "-apple-system, BlinkMacSystemFont, Hiragino Sans, Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif"
@@ -129,7 +133,7 @@ components:
 
 作ったもの（アプリ、事例、図）が主役で、周りは道具のように控えめにする。作業台の上に並べた成果物を、正確な配置と静かな面で見せる設計で、飾りで目を引くことはしない。中立のグレーの面に、深い緑のアクセントを1色だけ置く。
 
-情報は落ち着いていて正確に見せる。年やコードのように数えたり読み比べたりするものだけを等幅で書き、ほかはシステムフォントで統一する。面の区切りは細い線と背景の濃淡で付け、影は物として置くもの（アプリのアイコンと、それを並べた棚）だけに使う。ライトとダークは同じ構造のまま、トークンの値だけを入れ替える。
+情報は落ち着いていて正確に見せる。年やコードのように数えたり読み比べたりするものだけを等幅で書き、ほかはシステムフォントで統一する。面の区切りは細い線と背景の濃淡で付け、影は物として置くもの（アプリのアイコン、それを並べた棚、端末の枠）だけに使う。ライトとダークは同じ構造のまま、トークンの値だけを入れ替える。
 
 **Key Characteristics:**
 - 中立のグレーとアクセント1色。グラデーションや光彩は使わない
@@ -153,6 +157,8 @@ components:
 - **Ink Secondary**（{colors.ink-secondary} / {colors.ink-secondary-dark}）: 説明文、リード、チップの文字。
 - **Ink Muted**（{colors.ink-muted} / {colors.ink-muted-dark}）: 年、キャプション、補足。
 - **Hairline**（{colors.hairline} / {colors.hairline-dark}）: セクションの境界、カードと棚の枠。
+- **Device**（{colors.device} / {colors.device-dark}）: アプリの画面を入れる端末の枠。
+- **Device Edge**（{colors.device-edge} / {colors.device-edge-dark}）: 端末の枠の縁の線と、Apple Watch のデジタルクラウン。
 
 ### Named Rules
 **The One Accent Rule.** アクセントは Workbench Green の1色だけにする。2色目が要りそうなときは、グレーの濃淡で分けられないかを先に試す。
@@ -190,14 +196,14 @@ components:
 
 ## Elevation & Depth
 
-基本は平らにする。面は Hairline の線と、Paper・Card・Raised の濃淡で分け、事例のカードにも影を付けない。影はアプリのアイコンと、それを並べた棚にだけ付ける。
+基本は平らにする。面は Hairline の線と、Paper・Card・Raised の濃淡で分け、事例のカードにも影を付けない。影はアプリのアイコン、それを並べた棚、端末の枠にだけ付ける。
 
 ### Shadow Vocabulary
-- **Shelf**（`box-shadow: 0 8px 24px var(--shadow)`）: トップのアプリの棚。
+- **Shelf**（`box-shadow: 0 8px 24px var(--shadow)`）: トップのアプリの棚と、端末の枠。
 - **Icon**（`box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08)`）: アプリのアイコン。
 
 ### Named Rules
-**The Objects Only Rule.** 影は手に取れる物として置くもの（アイコンとその棚）にだけ付ける。カード、ボタン、図の箱には付けない。
+**The Objects Only Rule.** 影は手に取れる物として置くもの（アイコンとその棚、端末の枠）にだけ付ける。カード、ボタン、図の箱には付けない。
 
 ## Shapes
 
